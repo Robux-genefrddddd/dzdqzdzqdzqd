@@ -29,16 +29,24 @@ export default defineConfig({
         "buffer",
         "querystring",
         "child_process",
-        // External dependencies that should not be bundled
+
+        // External deps (DO NOT BUNDLE)
         "express",
         "cors",
+
+        // 🔥 CRITICAL — Firebase Admin MUST be external
+        "firebase-admin",
+        "firebase-admin/app",
+        "firebase-admin/auth",
+        "firebase-admin/firestore",
+        "firebase-admin/storage",
       ],
       output: {
         format: "es",
         entryFileNames: "[name].mjs",
       },
     },
-    minify: false, // Keep readable for debugging
+    minify: false,
     sourcemap: true,
   },
   resolve: {
